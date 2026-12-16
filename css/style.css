@@ -188,8 +188,7 @@ header img{
   gap: 10px;
   transition: all 0.5s;
 }
-.card:hover{
-}
+
 .card img{
   width: 250px;
   height: 250px;
@@ -204,16 +203,6 @@ header img{
   border: var(--border);
   border-radius: 15px;
 
-
-}
-.card img:hover{
-  transform: scale(1.1);
-}
-.card:hover{
-  transform: translateY(-10px);
-}
-.card:hover  .discount{
-    animation: hello 1s infinite;
 
 }
 
@@ -288,6 +277,21 @@ header img{
   align-items: center;
 
 }
+
+.overlay{
+  background-color: rgba(0, 0, 0, 0.498);
+  width: 100vw;
+  height: 100vh;
+
+  display: none;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9998;
+
+
+}
 .top-row{
   width: 100%;
   display: flex;
@@ -311,15 +315,7 @@ header img{
 
 
 
-.overlay{
-  display: none;
-  width: 100vw;
-  height: 100vw;
-  background-color: rgba(0, 0, 0, 0.684);
-  position: fixed;
-  z-index: 9998;
 
-}
 
 .discount{
   background-color: red;
@@ -347,4 +343,31 @@ header img{
     transform: translateX(0px);
   }
   
+}
+
+
+.special{
+  position: fixed;
+  top: 400px;
+  left: 45%;
+  transform: scale(1.5);
+  z-index: 9999;
+  display: none;
+
+}
+
+
+.close{
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background-color: var(--accent);
+  color: var(--primary);
+  border-radius: 999px;
+  padding: 10px 12px;
+  font-weight: 900;
+  cursor: pointer;
+  border: 3px solid var(--primary);
+
+
 }

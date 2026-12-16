@@ -13,9 +13,14 @@
 </head>
 <body class="isdark">
     <div class="floating-button">تماس ما</div>
-    <div class="overlay">
+
+
+    
+    <div class="overlay" id="overlay">
 
     </div>
+
+
 
     <div class="modal" id="modal">
         <div class="top-row">
@@ -61,6 +66,28 @@
     <div class="floating-button">تماس ما</div>
 
     <div class="menu-holder">
+
+
+        <div class="card special" id="bigCard">
+
+            <div class="discount">30%</div>
+            <div class="close" onclick="open_card()">X</div>
+            <div class="frame">
+                <img src="assets/images/coffee.JPG" alt="">
+
+            </div>
+
+            <div class="row">
+                <h2>آمریکانو</h2>
+                <h2>42T</h2>
+
+            </div>
+
+            <p>قهوه, آب جوش</p>
+            <a href="">سفارش</a>
+        </div>
+
+
         <div class="card">
 
             <div class="discount">30%</div>
@@ -76,7 +103,7 @@
             </div>
 
             <p>قهوه, آب جوش</p>
-            <a href="">سفارش</a>
+            <a href="" onclick="open_card()">سفارش</a>
         </div>
         <div class="card">
 

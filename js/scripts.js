@@ -79,8 +79,18 @@
 // }
 // // =========================================
 
-// function toggle_modal(){
-//     x = document.getElementById('modal')
-//     x.classList.toggle('active')
+function toggle_modal(){
+    x = document.getElementById('modal')
+    x.classList.toggle('active')
+    document.getElementById('overlay').classList.toggle('active')
+
     
-// }
+}
+
+
+function open_card(){
+    document.getElementById('bigCard').classList.toggle('active')
+
+}
+
+
