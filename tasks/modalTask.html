@@ -303,7 +303,7 @@
         <div class="coffee-name">Latte</div>
         <div class="coffee-desc">Smooth steamed milk + silky foam.</div>
         <div class="coffee-price">$4.80</div>
-        <button class="btn-order" data-coffee="Latte">Order now</button>
+        <button class="btn-order" onclick="yechizi()" data-coffee="Latte">Order now</button>
       </div>
       <!-- item 3 -->
       <div class="coffee-item">
@@ -324,7 +324,7 @@
 
   <!-- MODAL OVERLAY (hidden by default) -->
   <!-- students: toggle .modal-open class on this element -->
-  <div class="modal-overlay modal-open" id="orderModal">
+  <div class="modal-overlay" id="orderModal">
     <div class="modal-card">
       <button class="modal-close-btn" aria-label="Close modal">✕</button>
 
@@ -345,11 +345,18 @@
     </div>
   </div>
 
-  <!-- NO JAVASCRIPT — intentionally empty.
-       Students should write:
-       - open modal: add .modal-open to #orderModal
-       - close modal: remove .modal-open
-       - maybe update #coffeeNamePlaceholder from data-coffee
-  -->
+
+
+    <script>
+
+        function yechizi(){
+            document.getElementById('orderModal').classList.toggle('modal-open')
+        }
+
+
+    </script>
+
+
+
 </body>
 </html>
