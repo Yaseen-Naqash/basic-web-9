@@ -54,6 +54,7 @@ body {
   align-items: center;
 
 }
+
 .logo-input{
   display: flex;
   justify-content: center;
@@ -286,6 +287,26 @@ header img{
   justify-content: start;
   align-items: center;
 
+}
+.top-row{
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 15px 20px;
+
+}
+
+.top-row strong{
+  background-color: var(--accent);
+  color: var(--primary);
+  padding: 16px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.active{
+  display: flex;
 }
 
 

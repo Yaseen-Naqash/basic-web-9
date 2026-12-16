@@ -11,15 +11,17 @@
     
 
 </head>
-<body>
+<body class="isdark">
     <div class="floating-button">تماس ما</div>
     <div class="overlay">
 
     </div>
 
-    <div class="modal">
-
-        <h1>ورود به وبسایت</h1>
+    <div class="modal" id="modal">
+        <div class="top-row">
+            <strong onclick="toggle_modal()">X</strong>
+            <h1>ورود به وبسایت</h1>
+        </div>
         <hr>
         <label for="">نام</label>
 
@@ -33,7 +35,7 @@
                 <input type="text" placeholder="جستوجو کنید . . .">
                 
             </div>
-            <a class="accent-button" href="">ورود به حساب</a>
+            <h1 class="accent-button" href="" onclick="toggle_modal()">ورود به حساب</h1>
 
         </div>
 
@@ -238,7 +240,7 @@
             </div>
 
             <div class="row">
-                <h2>آمریکانو</h2>
+                <h2 id="test">آمریکانو</h2>
                 <h2>42T</h2>
 
             </div>
