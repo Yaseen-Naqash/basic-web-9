@@ -94,4 +94,36 @@ function open_card(){
 }
 
 
-document.getElementById('slider').style.transform = 'translateX(200vw)'
+
+
+
+// slider
+
+
+counter = 0
+
+totalimages = 4
+
+function left(){
+    counter +=1
+    if(counter + 1>totalimages){
+        counter = 0;
+    }
+
+    console.log('left clicked')
+    slider = document.getElementById('slider')
+    slider.style.transform = `translateX(${counter}00vw)`
+
+}
+
+function right(){
+    counter -=1
+    if(counter<0){
+        counter = totalimages-1;
+    }
+    console.log('left clicked')
+    slider = document.getElementById('slider')
+    slider.style.transform = `translateX(${counter}00vw)`
+
+
+}
