@@ -463,7 +463,7 @@ header{
   border: var(--border);
   border-top: none;
 
-  display: flex;
+  display: none;
 
 
 }

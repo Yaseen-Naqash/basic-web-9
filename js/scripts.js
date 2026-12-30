@@ -119,5 +119,14 @@ setInterval(left,5000)
 // setTimeout()
 
 
-slider = document.getElementById('slider')
-slider.addEventListener()
+function show_search_box(){
+    document.getElementById('searchbox').style.display = 'flex'
+}
+function hide_search_box(){
+    document.getElementById('searchbox').style.display = 'none'
+}
+
+document.getElementById('searchInput').addEventListener('focus',show_search_box)
+document.getElementById('searchInput').addEventListener('focusout',hide_search_box)
+
+
