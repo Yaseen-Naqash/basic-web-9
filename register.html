@@ -314,7 +314,7 @@
       </div>
 
       <!-- Submit Button -->
-      <button type="submit" class="submit-btn">
+      <button  class="submit-btn" id="submitbutton">
         <span>ثبت‌نام</span>
         <span style="font-size: 1.5rem;">☕</span>
       </button>
@@ -326,30 +326,19 @@
     </form>
   </div>
 
-  <!-- Small client-side validation for password match (optional, but nice) -->
-  <script>
-    (function() {
-      const form = document.querySelector('.register-form');
-      const password = document.getElementById('password');
-      const confirm = document.getElementById('confirmPassword');
 
-      form.addEventListener('submit', function(e) {
-        if (password.value !== confirm.value) {
-          e.preventDefault();
-          alert('رمز عبور و تکرار آن باید یکسان باشند.');
-          confirm.focus();
-        }
-      });
+<script>
 
-      // Also live check maybe not needed but can be added
-      confirm.addEventListener('input', function() {
-        if (password.value !== confirm.value) {
-          confirm.setCustomValidity('رمز عبور مطابقت ندارد');
-        } else {
-          confirm.setCustomValidity('');
-        }
-      });
-    })();
-  </script>
+
+    document.getElementById('submitbutton').addEventListener('click', submit)
+
+
+
+    function submit(){
+        x = document.getElementById('firstName').value
+        console.log(x)
+    }
+    
+</script>
 </body>
 </html>
