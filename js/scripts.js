@@ -102,7 +102,9 @@ function open_card(){
 
 counter = 0
 
-totalimages = 4
+
+console.log(x)
+totalimages = document.querySelectorAll('.slider-images').length
 
 function left(){
     counter +=1
