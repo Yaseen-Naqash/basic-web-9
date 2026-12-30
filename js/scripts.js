@@ -94,3 +94,4 @@ function open_card(){
 }
 
 
+document.getElementById('slider').style.transform = 'translateX(200vw)'
