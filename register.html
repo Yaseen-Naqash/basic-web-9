@@ -1,70 +1,355 @@
 <!DOCTYPE html>
-<html lang="en" dir="rtl">
+<html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ثبت‌نام در کافه | قهوه دلچسب</title>
+  <!-- Farsi font (Vazirmatn) for better Persian typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #f9f3eb; /* fallback soft background */
+      background: linear-gradient(145deg, #fef3e2 0%, #f4e4d0 100%);
+      font-family: 'Vazirmatn', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    /* Main card – coffee shop vibes */
+    .register-card {
+      background-color: var(--primary);
+      max-width: 620px;
+      width: 100%;
+      border-radius: 2.5rem 1rem 2.5rem 1rem;
+      border: var(--border);
+      box-shadow: 0 20px 30px -8px rgba(42, 26, 14, 0.25), 8px 8px 0 var(--accent);
+      padding: 2.2rem 2.2rem 2.5rem;
+      transition: transform 0.2s;
+    }
+
+    .register-card:hover {
+      transform: translateY(-4px);
+    }
+
+    /* header with coffee cup icon */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+      color: var(--accent);
+    }
+
+    .header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      background: var(--secendary-two);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 3px 3px 0 rgba(42, 26, 14, 0.1);
+      padding-left: 0.25rem;
+    }
+
+    .header svg {
+      width: 42px;
+      height: 42px;
+      fill: var(--secendary-two);
+      filter: drop-shadow(2px 2px 0 var(--accent));
+    }
+
+    /* form grid */
+    .register-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.3rem;
+    }
+
+    /* each field row */
+    .field-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .field-row label {
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding-right: 0.3rem;
+      letter-spacing: 0.02em;
+    }
+
+    .field-row label i {
+      color: var(--secendary-two);
+      font-style: normal;
+      font-size: 1.2rem;
+    }
+
+    /* input styling */
+    .field-row input {
+      width: 100%;
+      padding: 0.9rem 1.2rem;
+      font-family: 'Vazirmatn', sans-serif;
+      font-size: 1rem;
+      background-color: #fffaf2;
+      border: 2px solid var(--secendary);
+      border-radius: 2rem 0.6rem 2rem 0.6rem;
+      color: var(--text-dark);
+      outline: none;
+      transition: all 0.15s;
+      box-shadow: inset 2px 2px 4px rgba(42, 26, 14, 0.05);
+    }
+
+    .field-row input:focus {
+      border-color: var(--secendary-two);
+      box-shadow: 0 0 0 4px rgba(212, 98, 26, 0.15), inset 2px 2px 6px rgba(42, 26, 14, 0.08);
+      background-color: #ffffff;
+    }
+
+    .field-row input::placeholder {
+      color: #b9a48e;
+      opacity: 0.7;
+      font-weight: 300;
+      font-size: 0.95rem;
+    }
+
+    /* two columns for password & confirm password? Actually we keep all in one column for simplicity,
+       but we want a nice two-column grid for first/last name? but spec says "first name last name username email password confirm password"
+       we can group first/last in one row using flex? let's keep each as separate field, but visually they are all stacked.
+       However we can arrange first name & last name in one row to save space, using a .row-2col */
+    .row-2col {
+      display: flex;
+      flex-direction: row;
+      gap: 1rem;
+      align-items: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .row-2col .field-row {
+      flex: 1 1 0;
+      min-width: 140px;
+    }
+
+    /* But we want the form to be friendly, so we'll use row-2col only for name/surname */
+    /* Also we can group password and confirm? But spec says all fields, we can keep them separate*/
+    /* For better UX, we'll place password and confirm in separate rows */
+    /* But we want the design to look balanced */
+
+    /* button */
+    .submit-btn {
+      background-color: var(--secendary-two);
+      border: var(--border);
+      border-radius: 2.5rem 0.8rem 2.5rem 0.8rem;
+      padding: 1rem 1.5rem;
+      font-family: 'Vazirmatn', sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--text-light);
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 1rem;
+      box-shadow: 4px 4px 0 var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      letter-spacing: 0.5px;
+    }
+
+    .submit-btn:hover {
+      background-color: #b85114; /* darker secondary-two */
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--accent);
+    }
+
+    .submit-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 var(--accent);
+    }
+
+    /* footer link */
+    .login-link {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      border-top: 2px dashed var(--secendary);
+      padding-top: 1.5rem;
+    }
+
+    .login-link a {
+      color: var(--secendary-two);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      transition: border 0.2s;
+      margin-right: 0.25rem;
+    }
+
+    .login-link a:hover {
+      border-bottom-color: var(--secendary-two);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 480px) {
+      .register-card {
+        padding: 1.5rem 1.2rem;
+      }
+
+      .header h1 {
+        font-size: 1.7rem;
+      }
+
+      .row-2col {
+        flex-direction: column;
+        gap: 1.3rem;
+      }
+
+      .submit-btn {
+        font-size: 1rem;
+      }
+    }
+
+    /* custom coffee icon and details */
+    .coffee-icon {
+      filter: drop-shadow(2px 2px 0 var(--accent));
+    }
+
+    /* RTL specific tweaks */
+    body {
+      direction: rtl;
+    }
+
+    /* For the placeholder in RTL, it's fine */
+    /* Required field indicator */
+    .required-star {
+      color: var(--secendary-two);
+      font-size: 1.2rem;
+      margin-right: 0.2rem;
+    }
+
+    /* define CSS variables (same as palette) */
+    :root {
+      --primary: #FEF3E2;
+      --secendary: #F4AE52;
+      --secendary-two: #D4621A;
+      --accent: #2A1A0E;
+      --text-dark: #2A1A0E;
+      --text-light: #FEF3E2;
+      --border: 3px solid var(--accent);
+    }
+
+    /* Additional little touches */
+    .field-row input:invalid:not(:placeholder-shown) {
+      border-color: #c0392b;
+    }
+  </style>
 </head>
 <body>
+  <div class="register-card">
+    <!-- Header with coffee cup icon (SVG) -->
+    <div class="header">
+      <svg viewBox="0 0 24 24" width="42" height="42" fill="none" xmlns="http://www.w3.org/2000/svg" class="coffee-icon">
+        <path d="M4 5H18V13C18 16.3137 15.3137 19 12 19C8.68629 19 6 16.3137 6 13V5H4Z" fill="#D4621A" stroke="#2A1A0E" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M18 8H20C21.1046 8 22 8.89543 22 10V11C22 12.1046 21.1046 13 20 13H18V8Z" fill="#F4AE52" stroke="#2A1A0E" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M9 2V4" stroke="#2A1A0E" stroke-width="2" stroke-linecap="round"/>
+        <path d="M13 2V4" stroke="#2A1A0E" stroke-width="2" stroke-linecap="round"/>
+        <path d="M6 22H18" stroke="#2A1A0E" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="12" cy="12" r="1.5" fill="#FEF3E2" stroke="#2A1A0E" stroke-width="1.2"/>
+      </svg>
+      <h1>ثبت‌نام کافه</h1>
+    </div>
 
+    <!-- Registration Form -->
+    <form class="register-form" action="#" method="post">
+      <!-- First name & Last name in one row (two columns) for better space usage -->
+      <div class="row-2col">
+        <div class="field-row">
+          <label for="firstName"><i>👤</i> نام <span class="required-star">*</span></label>
+          <input type="text" id="firstName" name="firstName" placeholder="مثلاً: علی" required>
+        </div>
+        <div class="field-row">
+          <label for="lastName"><i>👥</i> نام خانوادگی <span class="required-star">*</span></label>
+          <input type="text" id="lastName" name="lastName" placeholder="مثلاً: رضایی" required>
+        </div>
+      </div>
 
-<h1> ثبت نام</h1>
-<hr>
-<input type="text">
-<label for="">نام </label>
+      <!-- Username -->
+      <div class="field-row">
+        <label for="username"><i>☕</i> نام کاربری <span class="required-star">*</span></label>
+        <input type="text" id="username" name="username" placeholder="مثلاً: ali_coffee" required>
+      </div>
 
-<br><br>
-<input type="text">
-<label for="">نام خانوادگی</label>
+      <!-- Email -->
+      <div class="field-row">
+        <label for="email"><i>✉️</i> ایمیل <span class="required-star">*</span></label>
+        <input type="email" id="email" name="email" placeholder="example@cafe.ir" required>
+      </div>
 
-<br><br>
-<input type="text">
-<label for="">نام کاربری</label>
+      <!-- Password -->
+      <div class="field-row">
+        <label for="password"><i>🔒</i> رمز عبور <span class="required-star">*</span></label>
+        <input type="password" id="password" name="password" placeholder="حداقل ۶ کاراکتر" minlength="6" required>
+      </div>
 
-<br><br>
-<input type="password">
-<label for="">رمز عبور</label>
+      <!-- Confirm Password -->
+      <div class="field-row">
+        <label for="confirmPassword"><i>🔐</i> تکرار رمز عبور <span class="required-star">*</span></label>
+        <input type="password" id="confirmPassword" name="confirmPassword" placeholder="رمز عبور را دوباره وارد کنید" minlength="6" required>
+      </div>
 
-<br><br>
-<input type="password">
-<label for="">تکرار رمز عبور</label>
+      <!-- Submit Button -->
+      <button type="submit" class="submit-btn">
+        <span>ثبت‌نام</span>
+        <span style="font-size: 1.5rem;">☕</span>
+      </button>
 
-<br><br>
-<input type="text">
-<label for="">سن</label>
+      <!-- Login link -->
+      <div class="login-link">
+        قبلاً حساب دارید؟ <a href="#">وارد شوید</a>
+      </div>
+    </form>
+  </div>
 
-<br><br>
-<input type="text">
-<label for="">تاریخ تولد</label>
+  <!-- Small client-side validation for password match (optional, but nice) -->
+  <script>
+    (function() {
+      const form = document.querySelector('.register-form');
+      const password = document.getElementById('password');
+      const confirm = document.getElementById('confirmPassword');
 
-<br><br>
-<input type="text">
-<label for="">رنگ مورد علاقه</label>
+      form.addEventListener('submit', function(e) {
+        if (password.value !== confirm.value) {
+          e.preventDefault();
+          alert('رمز عبور و تکرار آن باید یکسان باشند.');
+          confirm.focus();
+        }
+      });
 
-<br><br>
-<input type="checkbox">
-<span>با شرایط و قوانین وبسایت موافقم</span>
-
-<br><br>
-<button>ثبت نام</button>
-<br><br>
-
-<br><br>
-<span>برای ورود  <a href="login.html">اینجا</a> کلیک کنید</span>
-
-
-<!-- 
-نام
-نام خانوادگی
-نام کاربری
-رمز عبور
-تکرار رمز عبور
-سن
-تاریخ تولد
-رنگ مورد علاقه
-TOA موافقت با شرایط وبسایت
--->
-
-    
+      // Also live check maybe not needed but can be added
+      confirm.addEventListener('input', function() {
+        if (password.value !== confirm.value) {
+          confirm.setCustomValidity('رمز عبور مطابقت ندارد');
+        } else {
+          confirm.setCustomValidity('');
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
