@@ -98,34 +98,26 @@ function open_card(){
 
 
 // slider
-
-
 counter = 0
-
-
-console.log(x)
 totalimages = document.querySelectorAll('.slider-images').length
-
+slider = document.getElementById('slider')
 function left(){
     counter +=1
-    if(counter + 1>totalimages){
+    if(counter>totalimages-1){
         counter = 0;
     }
-
-    console.log('left clicked')
-    slider = document.getElementById('slider')
     slider.style.transform = `translateX(${counter}00vw)`
-
 }
-
 function right(){
     counter -=1
     if(counter<0){
         counter = totalimages-1;
     }
-    console.log('left clicked')
-    slider = document.getElementById('slider')
     slider.style.transform = `translateX(${counter}00vw)`
-
-
 }
+setInterval(left,5000)
+// setTimeout()
+
+
+slider = document.getElementById('slider')
+slider.addEventListener()
